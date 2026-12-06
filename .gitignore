@@ -1,0 +1,6 @@
+# 忽略个人备考原稿与历史批改 PDF，避免上传个人练习记录与大体积二进制文件
+CET6_Translation_Materials/
+*.pdf
+*.tmp
+.DS_Store
+Thumbs.db

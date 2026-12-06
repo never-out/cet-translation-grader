@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{DOC_TITLE}}</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-left {
+      content: "大学英语六级（CET-6）“{{TOPIC_NAME}}”手写精批与14/15分全精析";
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 8.5pt;
+      color: #94a3b8;
+    }
+    @bottom-right {
+      content: "第 " counter(page) " 页";
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.62;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .eyebrow {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #0f766e;
+    margin-bottom: 4px;
+  }
+  h1.doc-title {
+    font-size: 19pt;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 0 0 8px 0;
+    line-height: 1.25;
+  }
+  .meta-line {
+    font-size: 9pt;
+    color: #475569;
+    margin: 0 0 10px 0;
+  }
+  .meta-line span { margin-right: 18px; }
+  .header-rule {
+    border: none;
+    border-top: 2px solid #1e3a8a;
+    margin: 8px 0 14px 0;
+  }
+  h2.sec-title {
+    font-size: 12.5pt;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 18px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h3.sub-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 12px 0 6px 0;
+    page-break-after: avoid;
+  }
+  .box-prompt {
+    background: #f8fafc;
+    border-left: 3.5px solid #1e3a8a;
+    padding: 10px 14px;
+    margin: 8px 0 14px 0;
+    font-size: 9.6pt;
+    page-break-inside: avoid;
+  }
+  .box-prompt .box-label {
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+  }
+  .box-summary {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 12px 0 14px 0;
+    font-size: 9.4pt;
+    page-break-inside: avoid;
+  }
+  .box-summary .box-label {
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+  }
+  .box-redline {
+    background: #f8fafc;
+    border: 1.5px solid #93c5fd;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 4px;
+    padding: 11px 14px;
+    margin: 14px 0 16px 0;
+    font-size: 9.4pt;
+    page-break-inside: avoid;
+  }
+  .box-redline .box-label {
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-bottom: 6px;
+    font-size: 10pt;
+  }
+  .box-redline ol {
+    margin: 4px 0 0 0;
+    padding-left: 18px;
+  }
+  .box-redline li { margin-bottom: 3px; }
+
+  .box-draft {
+    background: #fef2f2;
+    border-left: 3.5px solid #dc2626;
+    padding: 8px 12px;
+    margin: 6px 0 8px 0;
+    color: #991b1b;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.6pt;
+    page-break-inside: avoid;
+  }
+  .box-fixed {
+    background: #ecfdf5;
+    border-left: 3.5px solid #059669;
+    padding: 8px 12px;
+    margin: 6px 0 10px 0;
+    color: #065f46;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.6pt;
+    page-break-inside: avoid;
+  }
+  .box-fixed .tag-fixed {
+    font-family: "Microsoft YaHei", sans-serif;
+    font-weight: 700;
+    color: #047857;
+    margin-right: 4px;
+  }
+  .hl-fix {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 2px;
+    color: #047857;
+  }
+  .box-model {
+    background: #eff6ff;
+    border-left: 3.5px solid #2563eb;
+    padding: 9px 13px;
+    margin: 6px 0 12px 0;
+    color: #1e3a8a;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.6pt;
+    page-break-inside: avoid;
+  }
+
+  .cn-orig {
+    font-size: 9.5pt;
+    margin: 4px 0 6px 0;
+  }
+  .cn-orig b { color: #0f172a; }
+
+  ul.diag-list {
+    margin: 4px 0 8px 0;
+    padding-left: 18px;
+    font-size: 9.4pt;
+  }
+  ul.diag-list li { margin-bottom: 4px; }
+
+  .tag-must {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 0 4px;
+    border-radius: 3px;
+    margin-right: 3px;
+  }
+  .tag-opt {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 0 4px;
+    border-radius: 3px;
+    margin-right: 3px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 9pt;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th {
+    background: #f1f5f9;
+    color: #1e3a8a;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 8px;
+    border-top: 2px solid #1e3a8a;
+    border-bottom: 1.5px solid #1e3a8a;
+  }
+  td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .score-before { font-size: 11.5pt; font-weight: 800; color: #b45309; }
+  .score-after { font-size: 11.5pt; font-weight: 800; color: #047857; }
+  .score-full { font-size: 11.5pt; font-weight: 800; color: #1d4ed8; }
+  .score-note { font-size: 8.2pt; color: #475569; margin-top: 2px; }
+  .dim-name { font-weight: 700; color: #0f172a; white-space: nowrap; }
+  .col-high { color: #047857; font-weight: 700; font-family: "Segoe UI", Arial, sans-serif; }
+  .col-safe { color: #c2410c; font-weight: 700; font-family: "Segoe UI", Arial, sans-serif; }
+  .en-inline { font-family: "Segoe UI", Consolas, monospace; font-size: 9.2pt; }
+  .sentence-block { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">大学英语六级考试（CET-6）手写习作专属精批 &amp; 14/15分满分指南</div>
+  <h1 class="doc-title">“{{TOPIC_NAME}}”手写精批及 14/15 分全精析手册</h1>
+  <div class="meta-line">
+    <span><strong>真题出处：</strong>{{SOURCE_INFO}}</span>
+    <span><strong>批改准则：</strong>尽可能补词纠偏、保留原句结构</span>
+    <span><strong>目标档位：</strong>{{TARGET_BAND}}</span>
+  </div>
+  <hr class="header-rule">
+
+  <h2 class="sec-title">一、 真题原文与批改前后官方评分对比</h2>
+  <div class="box-prompt">
+    <div class="box-label">【真题原文】</div>
+    <div>{{CHINESE_PROMPT}}</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">评估维度</th>
+        <th style="width:28%;">批改前（手写原稿）</th>
+        <th style="width:28%;">批改后（补词纠偏·保留原句版）</th>
+        <th style="width:28%;">14-15分满分档（官方优秀标准）</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{SCORING_ROWS_HTML}}
+    </tbody>
+  </table>
+
+  <div class="box-summary">
+    <div class="box-label">{{SUMMARY_TITLE}}</div>
+    <div>{{SUMMARY_BODY_HTML}}</div>
+  </div>
+
+  <h2 class="sec-title">二、 手写习作逐句精批（严格贯彻“尽可能补词、不改原句子结构”）</h2>
+  {{SENTENCE_GRADING_HTML}}
+
+  <h3 class="sub-title">{{FULL_PASSAGE_TITLE}}</h3>
+  <div class="box-fixed">
+    {{FULL_PASSAGE_HTML}}
+  </div>
+
+  <!-- 硬性要求：必背形近词、红线与拼写订正清单固定置于第三部分正上方 -->
+  <div class="box-redline">
+    <div class="box-label">{{REDLINE_CHECKLIST_TITLE}}</div>
+    {{REDLINE_CHECKLIST_HTML}}
+  </div>
+
+  <h2 class="sec-title">三、 六级 14–15 分满分档范文与逐句精析</h2>
+  <h3 class="sub-title">3.1 满分典范译文（14–15分标准版）</h3>
+  <div class="box-model">{{MODEL_STANDARD_HTML}}</div>
+
+  <h3 class="sub-title">3.2 备选地道高分版本（14–15分进阶版）</h3>
+  <div class="box-model">{{MODEL_ADVANCED_HTML}}</div>
+
+  <h3 class="sub-title">3.3 满分译文核心得分技巧拆解</h3>
+  <ul class="diag-list">
+    {{MODEL_TECHNIQUES_HTML}}
+  </ul>
+
+  <h2 class="sec-title">四、 本篇可复用六级核心高频词库（分类沉淀）</h2>
+  <p style="font-size:9.3pt;margin:0 0 6px 0;">{{VOCAB_INTRO}}</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">常考主题维度</th>
+        <th style="width:28%;">中文高频表达</th>
+        <th style="width:52%;">14–15分 可直接复用英文黄金词块</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{VOCAB_ROWS_HTML}}
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">五、 “提分升维 vs 降阶保底”双向同义替换矩阵（防留白秘籍）</h2>
+  <p style="font-size:9.3pt;margin:0 0 6px 0;">{{MATRIX_INTRO}}</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:15%;">原文核心词</th>
+        <th style="width:27%;">14–15分 高阶高频词（提分升维）</th>
+        <th style="width:28%;">10–12分 低级词汇/短语替代（安全保底）</th>
+        <th style="width:30%;">考场防留白与避坑指南</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{MATRIX_ROWS_HTML}}
+    </tbody>
+  </table>
+</body>
+</html>

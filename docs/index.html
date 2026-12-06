@@ -66,10 +66,24 @@
         <div class="field">
           <label for="provider">视觉大模型服务商</label>
           <select id="provider">
-            <option value="gemini">Google Gemini API（推荐，原生视觉）</option>
-            <option value="doubao">豆包 · 火山方舟（OpenAI 兼容）</option>
-            <option value="qwen">通义千问 · 阿里云百炼（OpenAI 兼容）</option>
-            <option value="openai">OpenAI / 硅基流动 / 自定义兼容接口</option>
+            <optgroup label="🇨🇳 中国主流视觉大模型服务商">
+              <option value="doubao">豆包 · 火山方舟（字节跳动）</option>
+              <option value="qwen">通义千问 · 阿里云百炼（DashScope）</option>
+              <option value="zhipu">智谱清言 · 智谱 AI（BigModel）</option>
+              <option value="kimi">Kimi · 月之暗面（Moonshot）</option>
+              <option value="hunyuan">腾讯混元（Hunyuan）</option>
+              <option value="ernie">百度文心 · 千帆（Qianfan）</option>
+              <option value="stepfun">阶跃星辰（StepFun）</option>
+              <option value="siliconflow">硅基流动（SiliconFlow · 含 DeepSeek-VL2 / Qwen-VL）</option>
+              <option value="sensenova">商汤日日新（SenseNova）</option>
+              <option value="minimax">MiniMax（开放平台）</option>
+              <option value="internlm">书生·浦语（InternVL）</option>
+              <option value="spark">讯飞星火（Spark）</option>
+            </optgroup>
+            <optgroup label="🌐 海外与自定义兼容接口">
+              <option value="gemini" selected>Google Gemini API（推荐，原生视觉）</option>
+              <option value="openai">OpenAI / 其他自定义兼容接口</option>
+            </optgroup>
           </select>
         </div>
 
@@ -79,8 +93,9 @@
         </div>
 
         <div class="field">
-          <label for="modelName">模型名称（须支持识图 Vision）</label>
-          <input id="modelName" type="text" placeholder="gemini-2.5-flash" />
+          <label for="modelSelect">模型名称（须支持识图 Vision）</label>
+          <select id="modelSelect"></select>
+          <input id="customModelInput" type="text" placeholder="输入自定义模型名或接入点 ID（如 ep-xxx）" style="display:none;margin-top:6px;" />
           <div class="hint" id="modelHint">Gemini 推荐：gemini-2.5-flash 或 gemini-2.5-pro</div>
         </div>
 

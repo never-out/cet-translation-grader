@@ -1,29 +1,151 @@
 (() => {
   const STORAGE_KEY = "cet_grader_config_v1";
 
+  const CUSTOM_MODEL_VALUE = "__custom__";
+
   const PROVIDER_PRESETS = {
     gemini: {
       baseUrl: "",
-      model: "gemini-2.5-flash",
-      hint: "Gemini 推荐：gemini-2.5-flash（快速高性价比）或 gemini-2.5-pro（最强视觉精批）",
+      models: [
+        { value: "gemini-2.5-flash", label: "gemini-2.5-flash（推荐 · 快速高性价比）" },
+        { value: "gemini-2.5-pro", label: "gemini-2.5-pro（最强视觉与长文精批）" },
+        { value: "gemini-2.0-flash", label: "gemini-2.0-flash" },
+      ],
+      hint: "Google Gemini 原生视觉接口，支持直接识图并输出严格 JSON。",
       showBaseUrl: false,
     },
     doubao: {
       baseUrl: "https://ark.cn-beijing.volces.com/api/v3",
-      model: "doubao-1-5-vision-pro-32k-250115",
-      hint: "豆包火山方舟请填入你的视觉推理接入点 ID（ep-xxx）或支持视觉的模型名",
+      models: [
+        { value: "doubao-1-5-vision-pro-32k-250115", label: "doubao-1-5-vision-pro-32k-250115（豆包 1.5 视觉旗舰）" },
+        { value: "doubao-1-5-thinking-vision-pro-250428", label: "doubao-1-5-thinking-vision-pro-250428（豆包 1.5 视觉思考版）" },
+        { value: "doubao-seed-1-6-250615", label: "doubao-seed-1-6-250615（豆包 Seed 1.6 多模态）" },
+        { value: "doubao-seed-1-6-thinking-250615", label: "doubao-seed-1-6-thinking-250615（豆包 Seed 1.6 Thinking）" },
+      ],
+      hint: "火山方舟支持直接用模型 ID，也可在下拉末尾选「自定义」填写你的推理接入点（ep-xxx）。",
       showBaseUrl: true,
     },
     qwen: {
       baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1",
-      model: "qwen-vl-max",
-      hint: "阿里云百炼视觉模型推荐：qwen-vl-max 或 qwen-vl-plus",
+      models: [
+        { value: "qwen-vl-max", label: "qwen-vl-max（推荐 · 阿里云百炼视觉旗舰）" },
+        { value: "qwen-vl-max-latest", label: "qwen-vl-max-latest（最新旗舰）" },
+        { value: "qwen-vl-plus", label: "qwen-vl-plus（高性价比）" },
+        { value: "qwen2.5-vl-72b-instruct", label: "qwen2.5-vl-72b-instruct（开源 72B 视觉）" },
+        { value: "qvq-max", label: "qvq-max（视觉深度推理）" },
+      ],
+      hint: "阿里云百炼（DashScope）OpenAI 兼容视觉接口，手写英文识别准确率高。",
+      showBaseUrl: true,
+    },
+    zhipu: {
+      baseUrl: "https://open.bigmodel.cn/api/paas/v4",
+      models: [
+        { value: "glm-4.5v", label: "glm-4.5v（推荐 · 智谱最新旗舰视觉模型）" },
+        { value: "glm-4v-plus-0111", label: "glm-4v-plus-0111（高性价比识图）" },
+        { value: "glm-4v-plus", label: "glm-4v-plus" },
+        { value: "glm-4v-flash", label: "glm-4v-flash（免费/极速视觉模型）" },
+      ],
+      hint: "智谱 AI 开放平台（BigModel），glm-4v-flash 提供免费调用额度。",
+      showBaseUrl: true,
+    },
+    kimi: {
+      baseUrl: "https://api.moonshot.cn/v1",
+      models: [
+        { value: "moonshot-v1-8k-vision-preview", label: "moonshot-v1-8k-vision-preview（推荐 · 8K 视觉）" },
+        { value: "moonshot-v1-32k-vision-preview", label: "moonshot-v1-32k-vision-preview（32K 视觉）" },
+        { value: "moonshot-v1-128k-vision-preview", label: "moonshot-v1-128k-vision-preview（128K 视觉）" },
+      ],
+      hint: "月之暗面 Moonshot Kimi 官方视觉识图接口。",
+      showBaseUrl: true,
+    },
+    hunyuan: {
+      baseUrl: "https://api.hunyuan.cloud.tencent.com/v1",
+      models: [
+        { value: "hunyuan-vision", label: "hunyuan-vision（推荐 · 腾讯混元视觉旗舰）" },
+        { value: "hunyuan-turbos-vision", label: "hunyuan-turbos-vision（高速视觉版）" },
+        { value: "hunyuan-t1-vision", label: "hunyuan-t1-vision（视觉深度推理版）" },
+      ],
+      hint: "腾讯云混元大模型 OpenAI 兼容接口（需在混元控制台生成 API Key）。",
+      showBaseUrl: true,
+    },
+    ernie: {
+      baseUrl: "https://qianfan.baidubce.com/v2",
+      models: [
+        { value: "ernie-4.5-turbo-vl-32k", label: "ernie-4.5-turbo-vl-32k（推荐 · 文心 4.5 视觉版）" },
+        { value: "ernie-4.5-vl-28b-a3b", label: "ernie-4.5-vl-28b-a3b（多模态 MoE）" },
+        { value: "ernie-4.0-vision", label: "ernie-4.0-vision" },
+      ],
+      hint: "百度智能云千帆 V2 OpenAI 兼容接口（使用千帆 API Key）。",
+      showBaseUrl: true,
+    },
+    stepfun: {
+      baseUrl: "https://api.stepfun.com/v1",
+      models: [
+        { value: "step-1o-turbo-vision", label: "step-1o-turbo-vision（推荐 · 阶跃极速视觉）" },
+        { value: "step-1o-vision-32k", label: "step-1o-vision-32k（32K 视觉旗舰）" },
+        { value: "step-1v-32k", label: "step-1v-32k" },
+        { value: "step-1v-8k", label: "step-1v-8k" },
+      ],
+      hint: "阶跃星辰开放平台多模态视觉接口。",
+      showBaseUrl: true,
+    },
+    siliconflow: {
+      baseUrl: "https://api.siliconflow.cn/v1",
+      models: [
+        { value: "Qwen/Qwen2.5-VL-72B-Instruct", label: "Qwen/Qwen2.5-VL-72B-Instruct（推荐 · 开源最强视觉）" },
+        { value: "Qwen/Qwen2.5-VL-32B-Instruct", label: "Qwen/Qwen2.5-VL-32B-Instruct（32B 视觉）" },
+        { value: "Pro/Qwen/Qwen2.5-VL-7B-Instruct", label: "Pro/Qwen/Qwen2.5-VL-7B-Instruct（高速低成本）" },
+        { value: "deepseek-ai/deepseek-vl2", label: "deepseek-ai/deepseek-vl2（DeepSeek VL2 视觉）" },
+        { value: "THUDM/GLM-4.1V-9B-Thinking", label: "THUDM/GLM-4.1V-9B-Thinking（智谱视觉推理）" },
+      ],
+      hint: "硅基流动聚合了 Qwen2.5-VL、DeepSeek-VL2、GLM-4.1V 等主流国产开源视觉模型。",
+      showBaseUrl: true,
+    },
+    sensenova: {
+      baseUrl: "https://api.sensenova.cn/compatible-mode/v1",
+      models: [
+        { value: "SenseNova-V6-Pro", label: "SenseNova-V6-Pro（推荐 · 商汤日日新 V6 旗舰）" },
+        { value: "SenseNova-V6-Turbo", label: "SenseNova-V6-Turbo（极速多模态）" },
+        { value: "SenseChat-Vision", label: "SenseChat-Vision" },
+      ],
+      hint: "商汤日日新开放平台 OpenAI 兼容多模态接口。",
+      showBaseUrl: true,
+    },
+    minimax: {
+      baseUrl: "https://api.minimax.chat/v1",
+      models: [
+        { value: "MiniMax-Text-01", label: "MiniMax-Text-01（推荐 · 支持多模态视觉）" },
+        { value: "abab6.5s-chat", label: "abab6.5s-chat" },
+      ],
+      hint: "MiniMax 开放平台 OpenAI 兼容接口。",
+      showBaseUrl: true,
+    },
+    internlm: {
+      baseUrl: "https://internlm-chat.intern-ai.org.cn/puyu/api/v1",
+      models: [
+        { value: "internvl3-latest", label: "internvl3-latest（推荐 · 书生万象 InternVL3）" },
+        { value: "internvl2.5-latest", label: "internvl2.5-latest（InternVL2.5）" },
+      ],
+      hint: "上海人工智能实验室书生·浦语 / 书生·万象视觉开放接口。",
+      showBaseUrl: true,
+    },
+    spark: {
+      baseUrl: "https://spark-api-open.xf-yun.com/v1",
+      models: [
+        { value: "4.0Ultra", label: "4.0Ultra（讯飞星火 4.0 Ultra）" },
+        { value: "generalv3.5", label: "generalv3.5（星火 Max）" },
+      ],
+      hint: "讯飞星火 OpenAI 兼容接口（填入星火 APIPassword）。",
       showBaseUrl: true,
     },
     openai: {
       baseUrl: "https://api.openai.com/v1",
-      model: "gpt-4o",
-      hint: "任意 OpenAI 兼容视觉接口（如 GPT-4o、硅基流动 Qwen2.5-VL、中转站等）",
+      models: [
+        { value: "gpt-4o", label: "gpt-4o（推荐 · OpenAI 旗舰视觉）" },
+        { value: "gpt-4.1", label: "gpt-4.1" },
+        { value: "gpt-4o-mini", label: "gpt-4o-mini（高性价比）" },
+      ],
+      hint: "支持 OpenAI 官方或任意 OpenAI 兼容中转站，可在下拉末尾选「自定义」填写任意模型名。",
       showBaseUrl: true,
     },
   };
@@ -274,7 +396,8 @@
   const elProvider = $("provider");
   const elBaseUrlGroup = $("baseUrlGroup");
   const elBaseUrl = $("baseUrl");
-  const elModelName = $("modelName");
+  const elModelSelect = $("modelSelect");
+  const elCustomModelInput = $("customModelInput");
   const elModelHint = $("modelHint");
   const elApiKey = $("apiKey");
   const elBtnGrade = $("btnGrade");
@@ -309,11 +432,47 @@
     elStatusBar.textContent = msg || "";
   }
 
+  function getActiveModelName() {
+    if (elModelSelect.value === CUSTOM_MODEL_VALUE) {
+      return elCustomModelInput.value.trim();
+    }
+    return elModelSelect.value.trim();
+  }
+
+  function syncCustomModelVisibility() {
+    const isCustom = elModelSelect.value === CUSTOM_MODEL_VALUE;
+    elCustomModelInput.style.display = isCustom ? "block" : "none";
+  }
+
+  function populateModelOptions(provider, preferredModel) {
+    const preset = PROVIDER_PRESETS[provider] || PROVIDER_PRESETS.gemini;
+    const optionsHtml = preset.models
+      .map((m) => `<option value="${escapeHtml(m.value)}">${escapeHtml(m.label)}</option>`)
+      .join("");
+    elModelSelect.innerHTML =
+      optionsHtml + `<option value="${CUSTOM_MODEL_VALUE}">✏️ 自定义模型名称 / 接入点 ID...</option>`;
+
+    if (preferredModel) {
+      const matched = preset.models.some((m) => m.value === preferredModel);
+      if (matched) {
+        elModelSelect.value = preferredModel;
+        elCustomModelInput.value = "";
+      } else {
+        elModelSelect.value = CUSTOM_MODEL_VALUE;
+        elCustomModelInput.value = preferredModel;
+      }
+    } else if (preset.models.length > 0) {
+      elModelSelect.value = preset.models[0].value;
+      elCustomModelInput.value = "";
+    }
+    syncCustomModelVisibility();
+  }
+
   function saveConfig() {
     const cfg = {
       provider: elProvider.value,
       baseUrl: elBaseUrl.value.trim(),
-      modelName: elModelName.value.trim(),
+      modelName: getActiveModelName(),
       apiKey: elApiKey.value.trim(),
     };
     try {
@@ -329,7 +488,7 @@
     elModelHint.textContent = preset.hint;
     if (!preserveCustom) {
       elBaseUrl.value = preset.baseUrl;
-      elModelName.value = preset.model;
+      populateModelOptions(provider, null);
     }
   }
 
@@ -341,10 +500,11 @@
         return;
       }
       const cfg = JSON.parse(raw);
-      elProvider.value = cfg.provider || "gemini";
-      applyProviderPreset(elProvider.value, true);
-      elBaseUrl.value = cfg.baseUrl || (PROVIDER_PRESETS[elProvider.value]?.baseUrl ?? "");
-      elModelName.value = cfg.modelName || (PROVIDER_PRESETS[elProvider.value]?.model ?? "");
+      const provider = PROVIDER_PRESETS[cfg.provider] ? cfg.provider : "gemini";
+      elProvider.value = provider;
+      applyProviderPreset(provider, true);
+      elBaseUrl.value = cfg.baseUrl || (PROVIDER_PRESETS[provider]?.baseUrl ?? "");
+      populateModelOptions(provider, cfg.modelName || null);
       elApiKey.value = cfg.apiKey || "";
     } catch {
       applyProviderPreset("gemini", false);
@@ -881,7 +1041,11 @@ body { background: #fff; padding: 16px; }
     applyProviderPreset(elProvider.value, false);
     saveConfig();
   });
-  [elBaseUrl, elModelName, elApiKey].forEach((el) => el.addEventListener("change", saveConfig));
+  elModelSelect.addEventListener("change", () => {
+    syncCustomModelVisibility();
+    saveConfig();
+  });
+  [elBaseUrl, elCustomModelInput, elApiKey].forEach((el) => el.addEventListener("change", saveConfig));
 
   elDropzone.addEventListener("click", () => elFileInput.click());
   elDropzone.addEventListener("dragover", (e) => {
@@ -921,7 +1085,7 @@ body { background: #fff; padding: 16px; }
 
   elBtnGrade.addEventListener("click", async () => {
     const apiKey = elApiKey.value.trim();
-    const model = elModelName.value.trim();
+    const model = getActiveModelName();
     const provider = elProvider.value;
     const baseUrl = elBaseUrl.value.trim();
 

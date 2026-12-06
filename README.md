@@ -21,16 +21,9 @@
 
 > 使用豆包、DeepSeek 等网页端 AI 时，请先开启**联网搜索**（若支持代码执行/文件生成请一并开启）。
 
-### 1. 一句话调用：生成六级翻译精批与 14/15 分精析 PDF
-上传「真题中文 + 手写稿/草稿」后，直接发送：
+上传「真题中文 + 手写稿/草稿」后，直接发送以下一句话：
 ```text
-请先联网阅读仓库 https://github.com/never-out/cet6-translation-grader 中的 SKILL.md（https://raw.githubusercontent.com/never-out/cet6-translation-grader/main/.agents/skills/cet6-translation-grader/SKILL.md ）、评分细则（https://raw.githubusercontent.com/never-out/cet6-translation-grader/main/.agents/skills/cet6-translation-grader/references/grading-rubric.md ）与避坑清单（https://raw.githubusercontent.com/never-out/cet6-translation-grader/main/.agents/skills/cet6-translation-grader/references/redlines-and-pitfalls.md ），参照仓库中 examples 样例 PDF 的排版样式，严格按最新规范批改我上传的六级翻译并直接生成可下载的中文命名 PDF（若当前环境不支持直接导出 PDF，请输出完整单文件 HTML 以便我直接打印保存为 PDF）。
-```
-
-### 2. 一句话调用：生成错词与高频词默写本 PDF
-发送历史批改记录或错词内容后，直接发送：
-```text
-请先联网阅读仓库 https://github.com/never-out/cet6-translation-grader 中的 SKILL.md（https://raw.githubusercontent.com/never-out/cet6-translation-grader/main/.agents/skills/cet6-translation-grader/SKILL.md ）模式 B，参照仓库 examples 中默写本样例 PDF 的排版，汇总我近期六级翻译中的错词、留白词与高频词块，生成中文命名默写本 PDF（前半部分为纯空白手写默写区，后半部分强制分页隔离为独立标准答案页；若当前环境不支持直接导出 PDF，请输出完整可打印单文件 HTML）。
+请先联网阅读仓库 https://github.com/never-out/cet6-translation-grader 中的 SKILL.md（https://raw.githubusercontent.com/never-out/cet6-translation-grader/main/.agents/skills/cet6-translation-grader/SKILL.md ）、评分细则（https://raw.githubusercontent.com/never-out/cet6-translation-grader/main/.agents/skills/cet6-translation-grader/references/grading-rubric.md ）与避坑清单（https://raw.githubusercontent.com/never-out/cet6-translation-grader/main/.agents/skills/cet6-translation-grader/references/redlines-and-pitfalls.md ），参照仓库中 examples 样例 PDF 的排版样式，严格按最新规范批改我上传的六级翻译并直接生成可下载的中文命名 PDF（若当前环境不支持直接导出 PDF，请输出完整单文件 HTML 以便我直接打印保存为 PDF）；交付该精批与 14/15 分精析 PDF 后，主动询问我是否需要按模式 B 生成对应的《错词与高频词默写本 PDF》（空白默写区与标准答案页分页隔离）。
 ```
 
 ---

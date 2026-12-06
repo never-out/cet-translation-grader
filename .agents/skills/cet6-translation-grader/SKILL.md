@@ -79,12 +79,22 @@ description: >-
 ### 4. 渲染为 PDF 交付物
 1. 读取模板：[grading-template.html](./resources/grading-template.html)。
 2. 将生成的完整内容填入 HTML 模板，保存为临时 HTML 文件（例如放在工作区或系统 scratch 目录）。
-3. 运行渲染脚本生成中文命名 PDF：
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File ".\.agents\skills\cet6-translation-grader\scripts\render_pdf.ps1" -InputHtml "<临时html路径>" -OutputPdf "<输出pdf路径>"
-   ```
+3. 按运行环境选择渲染方式生成中文命名 PDF：
+   - **跨平台通用（推荐，Windows / macOS / Linux，需 Node.js）**：
+     ```bash
+     node "./.agents/skills/cet6-translation-grader/scripts/render_pdf.mjs" "<临时html路径>" "<输出pdf路径>"
+     ```
+   - **Windows 备选（无需 Node.js）**：
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File ".\.agents\skills\cet6-translation-grader\scripts\render_pdf.ps1" -InputHtml "<临时html路径>" -OutputPdf "<输出pdf路径>"
+     ```
+   - **macOS / Linux 备选（无需 Node.js）**：
+     ```bash
+     bash "./.agents/skills/cet6-translation-grader/scripts/render_pdf.sh" "<临时html路径>" "<输出pdf路径>"
+     ```
+   - **网页端 AI（如 Gemini / ChatGPT 代码解释器）**：若无本地浏览器环境，使用内置 Python（WeasyPrint / ReportLab / Playwright）按上述结构与视觉规范直接生成可下载的中文命名 PDF。
    - 推荐命名：`NN_YYYY年M月_<主题>_手写精批与14分精析.pdf`（若未知年份月份则用 `<主题>_手写精批与14分精析.pdf`）。
-4. **校验输出**：确认 PDF 文件已生成且大小正常（> 50KB），并使用 `read_file` 抽查生成后的 PDF 视觉排版，确保无文字截断、无错位，且“必背形近词、红线与拼写订正清单”确实位于第三部分正上方。
+4. **校验输出**：确认 PDF 文件已生成且大小正常（> 50KB），并抽查生成后的 PDF 视觉排版，确保无文字截断、无错位，且“必背形近词、红线与拼写订正清单”确实位于第三部分正上方。
 
 ---
 
@@ -97,4 +107,4 @@ description: >-
    - **第二部分**：六级高频可复用词块默写（按主题分类，每题同时设“14–15分高阶表达默写”与“10–12分保底替代默写”两栏空白手写区）。
    - **强制分页（`page-break-before: always`）**。
    - **第三部分**：标准答案与自查核对页（Answer Key），分别对应第一、第二部分答案，高阶词深绿、保底词橙棕高亮。
-4. 调用 [render_pdf.ps1](./scripts/render_pdf.ps1) 生成中文命名 PDF（如 `六级翻译错词与高频词默写本(附答案).pdf`），并抽查确认空白区与答案页完全分页隔离。
+4. 调用上述跨平台渲染脚本（[render_pdf.mjs](./scripts/render_pdf.mjs) / [render_pdf.ps1](./scripts/render_pdf.ps1) / [render_pdf.sh](./scripts/render_pdf.sh)）生成中文命名 PDF（如 `六级翻译错词与高频词默写本(附答案).pdf`），并抽查确认空白区与答案页完全分页隔离。

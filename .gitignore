@@ -1,5 +1,6 @@
-# 忽略本地原始备考目录与其他 PDF，仅放行 examples/ 下的参考样例 PDF
+# 忽略本地原始备考目录、暂缓上线的网页版目录与其他 PDF，仅放行 examples/ 下的参考样例 PDF
 CET6_Translation_Materials/
+docs/
 *.pdf
 !examples/*.pdf
 *.tmp

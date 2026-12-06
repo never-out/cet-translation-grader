@@ -1,10 +1,6 @@
 # ✍️ CET-4 / CET-6 Translation Grader (`cet-translation-grader`)
 
-🎯 面向**大学英语四级（CET-4）与六级（CET-6）**汉译英备考的通用 Agent Skill 与**在线网页版工作台**，兼容 **Windows / macOS / Linux**，支持 **Antigravity / Claude Code / Cursor / Codex / Gemini CLI** 等智能体以及 **豆包 / DeepSeek / Gemini / ChatGPT / Kimi / Claude** 等网页端 AI。
-
-🌐 **在线网页版（支持直接上传手写图片 + 一键导出高清 PDF）**：
-👉 **https://never-out.github.io/cet-translation-grader/**
-（纯前端零服务器运行，支持填入自己的 Gemini / 豆包火山方舟 / 通义千问 VL / OpenAI 兼容视觉 API Key，仅保存在浏览器本地；无 Key 也可点击「载入演示样例」直接体验。）
+🎯 面向**大学英语四级（CET-4）与六级（CET-6）**汉译英备考的通用 Agent Skill，兼容 **Windows / macOS / Linux**，支持 **Antigravity / Claude Code / Cursor / Codex / Gemini CLI** 等智能体以及 **豆包 / DeepSeek / Gemini / ChatGPT / Kimi / Claude** 等网页端 AI。
 
 ✨ **核心特点**：
 - 🎓 **四六级双考通用、自动识别**：自动识别四级（CET-4）或六级（CET-6）真题，动态匹配对应考纲词汇梯度、评分侧重点、避坑清单与 PDF 页眉页脚；
@@ -52,10 +48,6 @@ npx skills add never-out/cet-translation-grader
 ## 四、项目目录结构
 
 ```text
-├── docs/                                     # 在线网页版（GitHub Pages 静态部署）
-│   ├── index.html                            # 主工作台页面（支持图片上传 + 实时 A4 预览）
-│   ├── styles.css                            # 响应式界面 + A4 高保真打印/PDF 导出样式
-│   └── app.js                                # 多厂商视觉 API 调用、JSON 渲染与一键默写本
 ├── examples/
 │   ├── 样例_手写精批与14分精析手册.pdf        # 参考成品：单篇精批与14/15分全精析手册
 │   └── 样例_错词与高频词默写本(附答案).pdf    # 参考成品：分页隔离默写本

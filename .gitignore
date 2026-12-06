@@ -1,6 +1,7 @@
-# 忽略个人备考原稿与历史批改 PDF，避免上传个人练习记录与大体积二进制文件
+# 忽略本地原始备考目录与其他 PDF，仅放行 examples/ 下的参考样例 PDF
 CET6_Translation_Materials/
 *.pdf
+!examples/*.pdf
 *.tmp
 .DS_Store
 Thumbs.db

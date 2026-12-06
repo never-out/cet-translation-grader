@@ -1,5 +1,5 @@
 ---
-name: cet6-translation-grader
+name: cet-translation-grader
 description: >-
   Grade CET-4 and CET-6 (College English Test Band 4 & Band 6) Chinese-to-English
   handwritten or typed translations and generate print-ready Chinese-named PDF study
@@ -90,15 +90,15 @@ description: >-
 3. 按运行环境选择渲染方式生成中文命名 PDF：
    - **跨平台通用（推荐，Windows / macOS / Linux，需 Node.js）**：
      ```bash
-     node "./.agents/skills/cet6-translation-grader/scripts/render_pdf.mjs" "<临时html路径>" "<输出pdf路径>"
+     node "./.agents/skills/cet-translation-grader/scripts/render_pdf.mjs" "<临时html路径>" "<输出pdf路径>"
      ```
    - **Windows 备选（无需 Node.js）**：
      ```powershell
-     powershell -ExecutionPolicy Bypass -File ".\.agents\skills\cet6-translation-grader\scripts\render_pdf.ps1" -InputHtml "<临时html路径>" -OutputPdf "<输出pdf路径>"
+     powershell -ExecutionPolicy Bypass -File ".\.agents\skills\cet-translation-grader\scripts\render_pdf.ps1" -InputHtml "<临时html路径>" -OutputPdf "<输出pdf路径>"
      ```
    - **macOS / Linux 备选（无需 Node.js）**：
      ```bash
-     bash "./.agents/skills/cet6-translation-grader/scripts/render_pdf.sh" "<临时html路径>" "<输出pdf路径>"
+     bash "./.agents/skills/cet-translation-grader/scripts/render_pdf.sh" "<临时html路径>" "<输出pdf路径>"
      ```
    - **网页端 AI（如 Gemini / ChatGPT 代码解释器）**：若无本地浏览器环境，使用内置 Python（WeasyPrint / ReportLab / Playwright）按上述结构与视觉规范直接生成可下载的中文命名 PDF。
    - 推荐命名：`NN_YYYY年M月_<主题>_手写精批与14分精析.pdf`（若未知年份月份则用 `<主题>_手写精批与14分精析.pdf`）。

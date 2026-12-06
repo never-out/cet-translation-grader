@@ -1,6 +1,11 @@
-# CET-6 Translation Grader Skill (`cet6-translation-grader`)
+# ✍️ CET-6 Translation Grader Skill (`cet6-translation-grader`)
 
-面向大学英语六级（CET-6）汉译英备考的通用 Agent Skill，兼容 **Windows / macOS / Linux**，支持 **Antigravity / Claude Code / Cursor / Codex / Gemini CLI** 等智能体以及 **豆包 / DeepSeek / Gemini / ChatGPT / Kimi / Claude** 等网页端 AI。上传六级翻译真题与手写/文字习作后，自动按官方 15 分制精批，并一键生成可打印、可平板手写的 **PDF 精析手册** 或 **错词与高频词默写本 PDF**。
+🎯 面向大学英语六级（CET-6）汉译英备考的通用 Agent Skill，兼容 **Windows / macOS / Linux**，支持 **Antigravity / Claude Code / Cursor / Codex / Gemini CLI** 等智能体以及 **豆包 / DeepSeek / Gemini / ChatGPT / Kimi / Claude** 等网页端 AI。
+
+✨ **核心特点**：
+- 🧩 **最大限度保持原文内容与句型结构**：拒绝推倒重写，通过精准补词、语法纠偏与错词修复，让你的原稿直接进化为考场可复现的 **11–12 分稳妥高分版**；
+- 🏆 **11–12 分保底 + 14–15 分冲刺双轨对照**：每篇均提供“保留原句 11–12 分修正版”与“14–15 分标准/进阶双范文”，配合逐条 `【必改扣分点】` / `【地道优化点】` 标注；
+- 📄 **一键输出打印级 PDF**：自动生成可打印、可平板手写的 **PDF 精析手册** 或 **分页隔离错词与高频词默写本 PDF**。
 
 ---
 

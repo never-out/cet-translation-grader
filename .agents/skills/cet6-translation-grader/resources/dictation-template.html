@@ -8,7 +8,7 @@
     size: A4;
     margin: 18mm 16mm 18mm 16mm;
     @bottom-left {
-      content: "大学英语六级（CET-6）翻译专属默写本（{{COVERAGE_SHORT}}）";
+      content: "{{EXAM_LEVEL_CN}}（{{EXAM_CODE}}）翻译专属默写本（{{COVERAGE_SHORT}}）";
       font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
       font-size: 8.5pt;
       color: #94a3b8;
@@ -91,7 +91,7 @@
 </style>
 </head>
 <body>
-  <div class="eyebrow">大学英语六级（CET-6）翻译备考专用 · 可直接打印或平板手写默写</div>
+  <div class="eyebrow">{{EXAM_LEVEL_CN}}（{{EXAM_CODE}}）翻译备考专用 · 可直接打印或平板手写默写</div>
   <h1 class="doc-title">错词清零与高频核心词块默写本（附标准答案）</h1>
   <div class="meta-line">
     <span><strong>覆盖真题：</strong>{{COVERAGE_DETAIL}}</span>
@@ -117,7 +117,7 @@
     </tbody>
   </table>
 
-  <h2 class="sec-title">第二部分：六级高频可复用词块默写</h2>
+  <h2 class="sec-title">第二部分：{{EXAM_SHORT}}高频可复用词块默写</h2>
   {{PART2_BLANK_SECTIONS_HTML}}
 
   <div class="answer-page-break">

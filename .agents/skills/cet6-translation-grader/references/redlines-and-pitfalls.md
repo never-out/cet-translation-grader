@@ -1,8 +1,8 @@
-# 六级翻译高频痛点与考场避坑清单
+# 四/六级翻译高频痛点与考场避坑清单
 
 ## 1. 训练目标与激励原则
-- **备考目标**：冲刺大学英语六级翻译 **10–12+ 分**（对标 14–15 分优秀档），实考做到**全篇零留白**。
-- **批改激励原则**：若考生在习作中避开了下方高频痛点（例如写对 `In recent years` + 现在完成时、`in the countryside`、`cities`、`Through doing..., 主句` 等），应在总评或逐句诊断中直接点明肯定，强化考场肌肉记忆。
+- **备考目标**：冲刺大学英语四级（CET-4）/ 六级（CET-6）翻译 **10–12+ 分**（对标 14–15 分优秀档），实考做到**全篇零留白**。
+- **批改激励原则**：若考生在习作中避开了下方高频痛点（例如写对 `In recent years` + 现在完成时、`in the countryside`、`cities`、`Through doing..., 主句`、无逗号粘连、被动语态完整等），应在总评或逐句诊断中直接点明肯定，强化考场肌肉记忆。
 
 ---
 
@@ -58,3 +58,17 @@
 | `meanly`（误作“明显地”） | `clearly` / `markedly` | `meanly` 是刻薄地 |
 | `strenghtly`（自造副词） | `strongly` / `greatly` / `vigorously` | 英语无 `strenghtly` 一词 |
 | 历史拼写纠偏 | `stability`, `photos`, `effectively`, `medicine`, `noticed`, `improvement`, `governments`, `beautiful`, `science`, `intelligence`, `independence`, `economy`, `parents`, `visitors`, `writers` | 批改时重点核对是否复发 |
+
+---
+
+## 5. 四级（CET-4）翻译专属高频痛点与常考母题
+1. **中式流水句 / 逗号粘连（Comma Splice）**：两个完整主谓句直接用逗号连接（如 `It has a long history, people like it.`），必须补连词（`and / so / which`）或拆分为两句。
+2. **`There be` 句型双谓语红线**：严禁写 `There are many people like...`，必须改用定语从句（`There are many people who like...`）或分词（`...liking...`），或直接用 `Many people like...`。
+3. **被动语态漏 `be` 或过去分词**：如“被视为/被称为/建于”须写 `be regarded as / be known as / was built in`（切勿漏掉 `be` 动词或直接写动词原形）。
+4. **“很/非常”修饰动词误用 `very`**：`very` 不能直接修饰动词（禁写 `very like`），须用 `like ... very much / greatly`。
+5. **四级常考生活/文化高频词避坑**：
+   - “历史悠久”：`have a long history` / `boast a long history`（勿写 `have a long time`）
+   - “因……而闻名”：`be famous / well-known for`（`as` 表“作为……而闻名”）
+   - “不仅……而且……”：`not only ... but also ...`（前后词性对称）
+   - “越来越多的”：`more and more` / `an increasing number of`（可数复数）vs `an increasing amount of`（不可数）
+   - “在……方面起重要作用”：`play an important role in doing ...`（`in` 后接动名词 `-ing`）

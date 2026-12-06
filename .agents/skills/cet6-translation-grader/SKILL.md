@@ -1,16 +1,24 @@
 ---
 name: cet6-translation-grader
 description: >-
-  Grade CET-6 (College English Test Band 6) Chinese-to-English handwritten or typed
-  translations and generate print-ready Chinese-named PDF study manuals or dictation
-  workbooks. Use this skill whenever the user uploads a CET-6 translation prompt and
-  their draft/handwriting for grading, asks to review a CET-6 translation, or asks to
-  generate a CET-6错词/高频词默写本 (dictation workbook).
+  Grade CET-4 and CET-6 (College English Test Band 4 & Band 6) Chinese-to-English
+  handwritten or typed translations and generate print-ready Chinese-named PDF study
+  manuals or dictation workbooks. Use this skill whenever the user uploads a CET-4
+  or CET-6 translation prompt and their draft/handwriting for grading, asks to review
+  a CET-4/CET-6 translation, or asks to generate a 四六级错词/高频词默写本 (dictation workbook).
 ---
 
-# 大学英语六级（CET-6）翻译精批与备考 Skill
+# 大学英语四/六级（CET-4 / CET-6）翻译精批与备考 Skill
 
-本技能用于将用户上传的**六级翻译真题 + 手写/文字习作**自动批改并生成可直接下载、打印或平板手写的**PDF 精析手册**，或根据多篇批改记录汇总生成**错词与高频词默写本 PDF**。
+本技能用于将用户上传的**大学英语四级（CET-4）或六级（CET-6）翻译真题 + 手写/文字习作**自动批改并生成可直接下载、打印或平板手写的**PDF 精析手册**，或根据多篇批改记录汇总生成**错词与高频词默写本 PDF**。
+
+## 考试级别自动识别（CET-4 / CET-6）
+- 根据用户说明、真题标题/出处或原文特征自动判定级别：
+  - **四级（CET-4）**：用户指明“四级/CET-4”，或原文约 140–160 汉字、偏传统文化/日常生活/旅游美食/校园民生主题。
+  - **六级（CET-6）**：用户指明“六级/CET-6”，或原文约 180–200 汉字、偏历史文化/经济科技/社会治理/政策发展主题（未注明时默认按六级）。
+- 判定级别后，**页眉、眉标、页脚、PDF 文件名、范文词汇梯度与高频词库**须同步切换为对应级别：
+  - 四级：`EXAM_LEVEL_CN = 大学英语四级`，`EXAM_CODE = CET-4`，`EXAM_SHORT = 四级`；范文标准版贴合四级考纲高频词、简明地道，不堆砌生僻词。
+  - 六级：`EXAM_LEVEL_CN = 大学英语六级`，`EXAM_CODE = CET-6`，`EXAM_SHORT = 六级`；范文兼顾政经科技书面语与高阶句式。
 
 ## 沟通风格硬性要求
 - **结论先行、直指问题**。
@@ -42,9 +50,9 @@ description: >-
 生成内容必须严格按以下顺序编排：
 
 1. **页眉与标题区**
-   - 眉标：`大学英语六级考试（CET-6）手写习作专属精批 & 14/15分满分指南`
+   - 眉标：`{{EXAM_LEVEL_CN}}考试（{{EXAM_CODE}}）手写习作专属精批 & 14/15分满分指南`
    - 主标题：`“<主题名>”手写精批及 14/15 分全精析手册`
-   - 元信息：真题出处/主题、批改准则（`尽可能补词纠偏、保留原句结构`）、目标档位（如 `12.0分保底 / 14-15分冲刺`）。
+   - 元信息：真题出处/主题、批改准则（`尽可能补词纠偏、保留原句结构`）、目标档位（如 `11.5–12.0分保底 / 14-15分冲刺`）。
 
 2. **一、真题原文与批改前后官方评分对比**
    - `【真题原文】` 卡片。
@@ -65,12 +73,12 @@ description: >-
    - **必须固定置于第三部分（14–15 分范文）正上方**（紧跟在“补词修正后整篇通读”之后、第三部分标题之前）。
    - 集中列出本篇涉及的：形近/近义词辨析、高频语法红线、错词拼写订正（注明建议各抄写 3 遍）。
 
-5. **三、六级 14–15 分满分档范文与逐句精析**
-   - `3.1 满分典范译文（14–15分标准版）`
+5. **三、{{EXAM_SHORT}} 14–15 分满分档范文与逐句精析**
+   - `3.1 满分典范译文（14–15分标准版）`（四级侧重四级考纲高频词与地道短句，六级侧重政经/科技书面语）
    - `3.2 备选地道高分版本（14–15分进阶版）`
    - `3.3 满分译文四大核心得分技巧拆解`（提炼 3–4 条可跨题迁移的句法/词汇技巧）
 
-6. **四、本篇可复用六级核心高频词库（分类沉淀）**
+6. **四、本篇可复用{{EXAM_SHORT}}核心高频词库（分类沉淀）**
    - 按 2–3 个常考主题维度分类的三列表：`常考主题维度 | 中文高频表达 | 14–15分 可直接复用英文黄金词块`。
 
 7. **五、“提分升维 vs 降阶保底”双向同义替换矩阵（防留白秘籍）**

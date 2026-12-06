@@ -8,7 +8,7 @@
     size: A4;
     margin: 18mm 16mm 18mm 16mm;
     @bottom-left {
-      content: "大学英语六级（CET-6）“{{TOPIC_NAME}}”手写精批与14/15分全精析";
+      content: "{{EXAM_LEVEL_CN}}（{{EXAM_CODE}}）“{{TOPIC_NAME}}”手写精批与14/15分全精析";
       font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
       font-size: 8.5pt;
       color: #94a3b8;
@@ -230,7 +230,7 @@
 </style>
 </head>
 <body>
-  <div class="eyebrow">大学英语六级考试（CET-6）手写习作专属精批 &amp; 14/15分满分指南</div>
+  <div class="eyebrow">{{EXAM_LEVEL_CN}}考试（{{EXAM_CODE}}）手写习作专属精批 &amp; 14/15分满分指南</div>
   <h1 class="doc-title">“{{TOPIC_NAME}}”手写精批及 14/15 分全精析手册</h1>
   <div class="meta-line">
     <span><strong>真题出处：</strong>{{SOURCE_INFO}}</span>
@@ -278,7 +278,7 @@
     {{REDLINE_CHECKLIST_HTML}}
   </div>
 
-  <h2 class="sec-title">三、 六级 14–15 分满分档范文与逐句精析</h2>
+  <h2 class="sec-title">三、 {{EXAM_SHORT}} 14–15 分满分档范文与逐句精析</h2>
   <h3 class="sub-title">3.1 满分典范译文（14–15分标准版）</h3>
   <div class="box-model">{{MODEL_STANDARD_HTML}}</div>
 
@@ -290,7 +290,7 @@
     {{MODEL_TECHNIQUES_HTML}}
   </ul>
 
-  <h2 class="sec-title">四、 本篇可复用六级核心高频词库（分类沉淀）</h2>
+  <h2 class="sec-title">四、 本篇可复用{{EXAM_SHORT}}核心高频词库（分类沉淀）</h2>
   <p style="font-size:9.3pt;margin:0 0 6px 0;">{{VOCAB_INTRO}}</p>
   <table>
     <thead>

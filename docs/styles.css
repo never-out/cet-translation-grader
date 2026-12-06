@@ -75,22 +75,29 @@ body {
 }
 .topbar-link:hover { color: #fff; text-decoration: underline; }
 
-/* Layout */
+/* Layout: Desktop Dual Independent Scroll Panes */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .workspace {
   display: grid;
   grid-template-columns: 420px 1fr;
-  gap: 20px;
-  max-width: 1520px;
+  gap: 18px;
+  width: 100%;
+  max-width: 1600px;
   margin: 0 auto;
-  padding: 20px;
-  align-items: start;
-}
-
-@media (max-width: 1080px) {
-  .workspace {
-    grid-template-columns: 1fr;
-    padding: 12px;
-  }
+  padding: 16px 20px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  align-items: stretch;
 }
 
 .panel {
@@ -104,7 +111,54 @@ body {
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+}
+
+.preview-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.paper-wrap {
+  background: #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 1080px) {
+  html, body {
+    height: auto;
+  }
+  body {
+    display: block;
+    overflow: auto;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    height: auto;
+    overflow: visible;
+  }
+  .sidebar,
+  .preview-shell,
+  .paper-wrap {
+    height: auto;
+    overflow: visible;
+    padding-right: 0;
+  }
 }
 
 .panel-title {
@@ -343,13 +397,7 @@ body {
   border: 1px solid #a7f3d0;
 }
 
-/* Preview Area */
-.preview-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
+/* Preview Toolbar & Dictation Prompt */
 .preview-toolbar {
   background: var(--card);
   border: 1px solid var(--border);
@@ -404,13 +452,6 @@ body {
 }
 
 /* A4 Paper Container */
-.paper-wrap {
-  background: #e2e8f0;
-  border-radius: 10px;
-  padding: 20px;
-  overflow-x: auto;
-}
-
 .paper {
   background: #fff;
   width: 210mm;
@@ -626,6 +667,11 @@ body {
 }
 
 @media print {
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
   body {
     background: #fff !important;
     -webkit-print-color-adjust: exact !important;
@@ -642,11 +688,19 @@ body {
     padding: 0 !important;
     margin: 0 !important;
     max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .preview-shell {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
   }
   .paper-wrap {
     background: #fff !important;
     padding: 0 !important;
     border-radius: 0 !important;
+    height: auto !important;
     overflow: visible !important;
   }
   .paper {

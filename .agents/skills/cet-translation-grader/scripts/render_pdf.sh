@@ -8,7 +8,7 @@ fi
 
 INPUT_HTML="$1"
 OUTPUT_PDF="$2"
-TIMEOUT_SEC="${PDF_TIMEOUT_SEC:-90}"
+TIMEOUT_SEC="${PDF_TIMEOUT_SEC:-30}"
 
 if [ ! -f "$INPUT_HTML" ]; then
   echo "Input HTML file not found: $INPUT_HTML" >&2
@@ -22,6 +22,8 @@ ABS_PDF="$(cd "$(dirname "$OUTPUT_PDF")" && pwd)/$(basename "$OUTPUT_PDF")"
 BROWSER=""
 for candidate in \
   "${CHROME_PATH:-}" \
+  "${CHROME_HEADLESS_SHELL:-}" \
+  "$(command -v chrome-headless-shell 2>/dev/null || true)" \
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge" \
   "/Applications/Chromium.app/Contents/MacOS/Chromium" \
@@ -50,13 +52,18 @@ TMP_PDF="$WORK_DIR/output.pdf"
 FILE_URI="$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).as_uri())' "$ABS_HTML" 2>/dev/null || echo "file://$ABS_HTML")"
 
 SANDBOX_FLAG=()
-if [ "$(id -u)" -eq 0 ] || [ -f "/.dockerenv" ]; then
+if [ "${PDF_NO_SANDBOX:-0}" = "1" ] || [ "$(id -u)" -eq 0 ] || [ -f "/.dockerenv" ]; then
   SANDBOX_FLAG=(--no-sandbox)
 fi
 
+HEADLESS_FLAG="--headless=new"
+case "$BROWSER" in
+  *headless*shell*) HEADLESS_FLAG="--headless" ;;
+esac
+
 CMD=(
   "$BROWSER"
-  --headless=new
+  "$HEADLESS_FLAG"
   --disable-gpu
   --no-pdf-header-footer
   --generate-pdf-document-outline
@@ -66,17 +73,27 @@ CMD=(
   "$FILE_URI"
 )
 
-if command -v timeout >/dev/null 2>&1; then
-  timeout "$TIMEOUT_SEC" "${CMD[@]}"
-else
-  "${CMD[@]}"
-fi
+# Portable timeout watchdog (works on macOS without GNU timeout)
+"${CMD[@]}" >/dev/null 2>&1 &
+BROWSER_PID=$!
+(
+  sleep "$TIMEOUT_SEC"
+  kill "$BROWSER_PID" 2>/dev/null || true
+) &
+WATCHDOG_PID=$!
 
-if [ ! -f "$TMP_PDF" ] || [ "$(head -c 5 "$TMP_PDF")" != "%PDF-" ]; then
-  echo "Generated PDF failed integrity check." >&2
+wait "$BROWSER_PID" 2>/dev/null || true
+kill "$WATCHDOG_PID" 2>/dev/null || true
+wait "$WATCHDOG_PID" 2>/dev/null || true
+
+SIZE=0
+if [ -f "$TMP_PDF" ]; then
+  SIZE=$(wc -c < "$TMP_PDF" | tr -d ' ')
+fi
+if [ ! -f "$TMP_PDF" ] || [ "$SIZE" -lt 1024 ] || [ "$(head -c 5 "$TMP_PDF")" != "%PDF-" ] || ! tail -c 1024 "$TMP_PDF" | grep -q "%%EOF"; then
+  echo "Generated PDF failed integrity check (%PDF- / %%EOF / >=1KB)." >&2
   exit 1
 fi
 
 cp "$TMP_PDF" "$ABS_PDF"
-SIZE=$(wc -c < "$ABS_PDF" | tr -d ' ')
 echo "PDF generated successfully: $ABS_PDF ($SIZE bytes)"

@@ -40,6 +40,7 @@
   h2.sec-title { font-size: 12.5pt; font-weight: 800; color: #1e3a8a; margin: 18px 0 10px 0; }
   h3.sub-title { font-size: 10.5pt; font-weight: 700; color: #0f172a; margin: 12px 0 6px 0; }
   .box-prompt, .box-summary, .box-redline, .box-draft, .box-fixed, .box-model { page-break-inside: avoid; break-inside: avoid; }
+  .box-prompt, .box-summary, .box-fixed, .box-model { white-space: pre-wrap; }
   .box-prompt { background: #f8fafc; border-left: 3.5px solid #1e3a8a; padding: 10px 14px; margin: 8px 0 14px 0; font-size: 9.6pt; }
   .box-label { font-weight: 700; color: #1e3a8a; margin-bottom: 4px; }
   .box-summary { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 10px 14px; margin: 12px 0 14px 0; font-size: 9.4pt; }
@@ -122,41 +123,8 @@
     {{REDLINE_CHECKLIST_HTML}}
   </div>
 
-  <h2 class="sec-title">三、 {{EXAM_SHORT}} 14–15 分满分档范文与核心得分技巧</h2>
-  <h3 class="sub-title">3.1 满分典范译文（14–15分标准版）</h3>
-  <div class="box-model">{{MODEL_STANDARD_HTML}}</div>
-
-  <h3 class="sub-title">3.2 备选地道高分版本（14–15分进阶版）</h3>
-  <div class="box-model">{{MODEL_ADVANCED_HTML}}</div>
-
-  <h3 class="sub-title">3.3 满分译文核心得分技巧拆解</h3>
-  <ul class="diag-list">{{MODEL_TECHNIQUES_HTML}}</ul>
-
-  <h2 class="sec-title">四、 本篇可复用{{EXAM_SHORT}}核心词库（分类沉淀）</h2>
-  <p style="font-size:9.3pt;margin:0 0 6px 0;">{{VOCAB_INTRO}}</p>
-  <table>
-    <thead>
-      <tr>
-        <th style="width:20%;">常考主题维度</th>
-        <th style="width:28%;">中文核心表达</th>
-        <th style="width:52%;">14–15分 可直接复用英文黄金词块</th>
-      </tr>
-    </thead>
-    <tbody>{{VOCAB_ROWS_HTML}}</tbody>
-  </table>
-
-  <h2 class="sec-title">五、 “提分升维 vs 降阶保底”双向同义替换矩阵（防留白秘籍）</h2>
-  <p style="font-size:9.3pt;margin:0 0 6px 0;">{{MATRIX_INTRO}}</p>
-  <table>
-    <thead>
-      <tr>
-        <th style="width:15%;">原文核心词</th>
-        <th style="width:27%;">14–15分 高阶表达（提分升维）</th>
-        <th style="width:28%;">10–12分 基础替代（安全保底）</th>
-        <th style="width:30%;">考场防留白与避坑指南</th>
-      </tr>
-    </thead>
-    <tbody>{{MATRIX_ROWS_HTML}}</tbody>
-  </table>
+  {{SECTION_3_HTML}}
+  {{SECTION_4_HTML}}
+  {{SECTION_5_HTML}}
 </body>
 </html>

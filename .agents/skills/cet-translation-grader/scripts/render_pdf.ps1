@@ -82,8 +82,10 @@ try {
         throw "Temporary PDF output was not created."
     }
     $bytes = [System.IO.File]::ReadAllBytes($tempPdf)
-    if ($bytes.Length -lt 1024 -or [System.Text.Encoding]::ASCII.GetString($bytes, 0, 5) -ne "%PDF-") {
-        throw "Generated PDF failed integrity signature check."
+    $tailLen = [Math]::Min(1024, $bytes.Length)
+    $tailText = [System.Text.Encoding]::GetEncoding("ISO-8859-1").GetString($bytes, $bytes.Length - $tailLen, $tailLen)
+    if ($bytes.Length -lt 1024 -or [System.Text.Encoding]::ASCII.GetString($bytes, 0, 5) -ne "%PDF-" -or (-not $tailText.Contains("%%EOF"))) {
+        throw "Generated PDF failed integrity signature check (%PDF- / %%EOF / >=1KB)."
     }
     Copy-Item -LiteralPath $tempPdf -Destination $resolvedPdf -Force
     Write-Output "PDF generated successfully: $resolvedPdf ($($bytes.Length) bytes)"

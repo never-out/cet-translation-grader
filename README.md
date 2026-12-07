@@ -3,10 +3,10 @@
 🎯 面向**大学英语四级（CET-4）与六级（CET-6）**汉译英备考的通用 Agent Skill，兼容 **Windows / macOS / Linux**，支持 **Antigravity / Claude Code / Cursor / Codex / Gemini CLI** 等智能体以及 **豆包 / DeepSeek / Gemini / ChatGPT / Kimi / Claude** 等网页端 AI。
 
 ✨ **核心特点**：
-- 🎓 **四六级双考通用、自动识别**：自动识别四级（CET-4）或六级（CET-6）真题，动态匹配对应考纲词汇梯度、评分侧重点、避坑清单与 PDF 页眉页脚；
-- 🧩 **最大限度保持原文内容与句型结构**：拒绝推倒重写，通过精准补词、语法纠偏与错词修复，让你的原稿直接进化为考场可复现的 **11–12 分稳妥高分版**；
-- 🏆 **11–12 分保底 + 14–15 分冲刺双轨对照**：每篇均提供“保留原句 11–12 分修正版”与“14–15 分标准/进阶双范文”，配合逐条 `【必改扣分点】` / `【地道优化点】` 标注；
-- 📄 **一键输出打印级 PDF**：自动生成可打印、可平板手写的 **PDF 精析手册**，并在交付后主动询问是否一键生成 **分页隔离错词与高频词默写本 PDF**。
+- 🎓 **四六级双考通用、自动识别**：按“用户指定 > 可靠题源 > 字数题材 > 默认六级”顺位识别 CET-4 / CET-6，并自动适配手写稿与文字稿措辞；
+- 🧩 **最大限度保持原文内容与句型结构**：拒绝推倒重写，通过精准补词、语法纠偏与错词修复，输出考场可复现的 **11–12 分目标档修正版**；
+- 🏆 **11–12 分目标档 + 14–15 分双范文对照**：采用 AI 区间估分（明确非官方阅卷、不换算 710 报告分），逐条标注 `【必改扣分点】` / `【地道优化点】`，并将必背红线清单固定置于范文正上方；
+- ⚡ **JSON 驱动极速低 Token 渲染**：支持 `--mode grading|dictation` 由结构化 JSON 直接渲染高保真 A4 PDF（含章节书签、自动 HTML/CSS 转义、超时与完整性校验）或离线 HTML；交付精批后主动询问是否生成分页隔离、带 `D1/D2/D4/D7` 打卡格的默写本 PDF。
 
 ---
 
@@ -20,11 +20,11 @@
 
 ## 二、网页端 AI 一句话调用（支持豆包 / DeepSeek / Gemini / ChatGPT / Kimi / Claude）
 
-> 使用豆包、DeepSeek 等网页端 AI 时，请先开启**联网搜索**（若支持代码执行/文件生成请一并开启）。
+> 使用豆包、DeepSeek 等网页端 AI 时，请先开启**联网搜索**（若支持代码执行/文件生成请一并开启）。下方链接默认跟踪最新 `main` 分支；如需锁定固定版本，可将 URL 中的 `main` 替换为具体 commit hash 或 release tag。
 
 上传「四级或六级真题中文 + 手写稿/草稿」后，直接发送以下一句话：
 ```text
-请先联网阅读仓库 https://github.com/never-out/cet-translation-grader 中的 SKILL.md（https://raw.githubusercontent.com/never-out/cet-translation-grader/main/.agents/skills/cet-translation-grader/SKILL.md ）、评分细则（https://raw.githubusercontent.com/never-out/cet-translation-grader/main/.agents/skills/cet-translation-grader/references/grading-rubric.md ）与避坑清单（https://raw.githubusercontent.com/never-out/cet-translation-grader/main/.agents/skills/cet-translation-grader/references/redlines-and-pitfalls.md ），自动识别我上传的是四级（CET-4）还是六级（CET-6）翻译，参照仓库中 examples 样例 PDF 的排版样式，严格按最新规范批改并直接生成可下载的中文命名 PDF（若当前环境不支持直接导出 PDF，请输出完整单文件 HTML 以便我直接打印保存为 PDF）；交付该精批与 14/15 分精析 PDF 后，主动询问我是否需要按模式 B 生成对应的《错词与高频词默写本 PDF》（空白默写区与标准答案页分页隔离）。
+请先联网阅读仓库 https://github.com/never-out/cet-translation-grader 中的 SKILL.md（https://raw.githubusercontent.com/never-out/cet-translation-grader/main/.agents/skills/cet-translation-grader/SKILL.md ）、评分细则（https://raw.githubusercontent.com/never-out/cet-translation-grader/main/.agents/skills/cet-translation-grader/references/grading-rubric.md ）、避坑清单（https://raw.githubusercontent.com/never-out/cet-translation-grader/main/.agents/skills/cet-translation-grader/references/redlines-and-pitfalls.md ）以及 HTML 排版模板（https://raw.githubusercontent.com/never-out/cet-translation-grader/main/.agents/skills/cet-translation-grader/resources/grading-template.html ），自动识别我上传的是四级（CET-4）还是六级（CET-6）翻译，严格按最新规范批改并直接生成可下载的中文命名 PDF（若当前环境不支持直接导出 PDF，请输出完整单文件 HTML 以便我直接打印保存为 PDF）；交付该精批与 14/15 分精析 PDF 后，主动询问我是否需要按模式 B 生成对应的《错词与核心词默写本 PDF》（空白默写区与标准答案页分页隔离）。
 ```
 
 ---
@@ -48,19 +48,25 @@ npx skills add never-out/cet-translation-grader
 ## 四、项目目录结构
 
 ```text
+├── LICENSE                                   # MIT 开源许可证
 ├── examples/
 │   ├── 样例_手写精批与14分精析手册.pdf        # 参考成品：单篇精批与14/15分全精析手册
 │   └── 样例_错词与高频词默写本(附答案).pdf    # 参考成品：分页隔离默写本
 └── .agents/skills/cet-translation-grader/
     ├── SKILL.md                              # 核心指令与双模式工作流（支持 CET-4 / CET-6）
     ├── references/
-    │   ├── grading-rubric.md                 # 四/六级官方15分制评分细则与标注规范
-    │   └── redlines-and-pitfalls.md          # 冠词单复数、语法红线与四六级形近词避坑库
+    │   ├── grading-rubric.md                 # 四/六级 15 分制估分口径、书写与文化词规范
+    │   └── redlines-and-pitfalls.md          # 通用冠词单复数、语法红线与四六级避坑库
     ├── resources/
-    │   ├── grading-template.html             # 手写精批与14/15分精析手册模板
-    │   └── dictation-template.html           # 错词与高频词默写本模板（默写区/答案页分页）
+    │   ├── grading-template.html             # 精批与14/15分精析手册模板（含 Linux CJK 字体栈）
+    │   └── dictation-template.html           # 分页隔离默写本模板（加高 8.5mm 手写线 + 打卡格）
     └── scripts/
-        ├── render_pdf.mjs                    # 跨平台 Node.js PDF 渲染脚本（Win/macOS/Linux）
-        ├── render_pdf.ps1                    # Windows PowerShell 备选脚本
-        └── render_pdf.sh                     # macOS / Linux Bash 备选脚本
+        ├── render_pdf.mjs                    # 跨平台 Node.js JSON/HTML -> PDF 渲染引擎
+        ├── render_pdf.ps1                    # Windows PowerShell 无 Node 备选脚本
+        └── render_pdf.sh                     # macOS / Linux Bash 无 Node 备选脚本
 ```
+
+## 五、开源许可与版权说明
+
+- 本仓库中的 Skill 规范、HTML 模板与渲染脚本采用 [MIT License](./LICENSE) 开源。
+- `examples/` 目录中的真题中文原文版权归全国大学英语四、六级考试委员会所有，仅作个人备考学习与排版效果演示参考。

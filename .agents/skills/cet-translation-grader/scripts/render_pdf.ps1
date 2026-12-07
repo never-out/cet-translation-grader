@@ -3,7 +3,9 @@ param(
     [string]$InputHtml,
 
     [Parameter(Mandatory = $true)]
-    [string]$OutputPdf
+    [string]$OutputPdf,
+
+    [int]$TimeoutSeconds = 90
 )
 
 $ErrorActionPreference = "Stop"
@@ -19,51 +21,75 @@ if ($outputDir -and -not (Test-Path -LiteralPath $outputDir)) {
 }
 $resolvedPdf = [System.IO.Path]::GetFullPath($OutputPdf)
 
-$browserCandidates = @(
+$browserCandidates = @()
+if ($env:CHROME_PATH) { $browserCandidates += $env:CHROME_PATH }
+$browserCandidates += @(
     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     "C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     "C:\Program Files\Google\Chrome\Application\chrome.exe",
-    "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
+    "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    (Join-Path $env:LOCALAPPDATA "Google\Chrome\Application\chrome.exe"),
+    (Join-Path $env:LOCALAPPDATA "Microsoft\Edge\Application\msedge.exe")
 )
 
 $browserExe = $null
 foreach ($candidate in $browserCandidates) {
-    if (Test-Path -LiteralPath $candidate) {
+    if ($candidate -and (Test-Path -LiteralPath $candidate)) {
         $browserExe = $candidate
         break
     }
 }
 
 if (-not $browserExe) {
-    throw "No Chromium-based browser (Edge/Chrome) found for headless PDF rendering."
+    throw "No Chromium-based browser (Edge/Chrome) found. Set CHROME_PATH to override."
 }
 
 $fileUri = [System.Uri]::new($resolvedHtml).AbsoluteUri
-$userDataDir = Join-Path $env:TEMP ("cet6_pdf_profile_" + [System.Guid]::NewGuid().ToString("N"))
+$workDir = Join-Path $env:TEMP ("cet_pdf_" + [System.Guid]::NewGuid().ToString("N"))
+$userDataDir = Join-Path $workDir "profile"
+$tempPdf = Join-Path $workDir "output.pdf"
+New-Item -ItemType Directory -Path $workDir -Force | Out-Null
 
 try {
-    $argsList = @(
+    $baseArgs = @(
         "--headless=new",
         "--disable-gpu",
-        "--no-sandbox",
         "--no-pdf-header-footer",
+        "--generate-pdf-document-outline",
         "--user-data-dir=`"$userDataDir`"",
-        "--print-to-pdf=`"$resolvedPdf`"",
-        "`"$fileUri`""
+        "--print-to-pdf=`"$tempPdf`""
     )
 
-    $proc = Start-Process -FilePath $browserExe -ArgumentList $argsList -Wait -PassThru -NoNewWindow
-    if ($proc.ExitCode -ne 0) {
-        throw "Browser PDF rendering exited with code $($proc.ExitCode)"
+    $invokeBrowser = {
+        param([bool]$NoSandbox)
+        $argsList = if ($NoSandbox) { $baseArgs + @("--no-sandbox", "`"$fileUri`"") } else { $baseArgs + @("`"$fileUri`"") }
+        $p = Start-Process -FilePath $browserExe -ArgumentList $argsList -PassThru -NoNewWindow
+        if (-not $p.WaitForExit($TimeoutSeconds * 1000)) {
+            try { $p.Kill() } catch {}
+            throw "Browser PDF rendering timed out after $TimeoutSeconds seconds."
+        }
+        return $p.ExitCode
     }
-    if (-not (Test-Path -LiteralPath $resolvedPdf)) {
-        throw "PDF output was not created: $resolvedPdf"
+
+    $exitCode = & $invokeBrowser $false
+    if (($exitCode -ne 0) -and (-not (Test-Path -LiteralPath $tempPdf))) {
+        $exitCode = & $invokeBrowser $true
     }
-    $size = (Get-Item -LiteralPath $resolvedPdf).Length
-    Write-Output "PDF generated successfully: $resolvedPdf ($size bytes)"
+    if ($exitCode -ne 0) {
+        throw "Browser PDF rendering exited with code $exitCode"
+    }
+    if (-not (Test-Path -LiteralPath $tempPdf)) {
+        throw "Temporary PDF output was not created."
+    }
+    $bytes = [System.IO.File]::ReadAllBytes($tempPdf)
+    if ($bytes.Length -lt 1024 -or [System.Text.Encoding]::ASCII.GetString($bytes, 0, 5) -ne "%PDF-") {
+        throw "Generated PDF failed integrity signature check."
+    }
+    Copy-Item -LiteralPath $tempPdf -Destination $resolvedPdf -Force
+    Write-Output "PDF generated successfully: $resolvedPdf ($($bytes.Length) bytes)"
 }
 finally {
-    if (Test-Path -LiteralPath $userDataDir) {
-        Remove-Item -LiteralPath $userDataDir -Recurse -Force -ErrorAction SilentlyContinue
+    if (Test-Path -LiteralPath $workDir) {
+        Remove-Item -LiteralPath $workDir -Recurse -Force -ErrorAction SilentlyContinue
     }
 }

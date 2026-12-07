@@ -6,23 +6,23 @@
 <style>
   @page {
     size: A4;
-    margin: 18mm 16mm 18mm 16mm;
+    margin: 18mm 16mm;
     @bottom-left {
-      content: "{{EXAM_LEVEL_CN}}（{{EXAM_CODE}}）翻译专属默写本（{{COVERAGE_SHORT}}）";
-      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      content: "{{FOOTER_LEFT}}";
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
       font-size: 8.5pt;
       color: #94a3b8;
     }
     @bottom-right {
       content: "第 " counter(page) " 页";
-      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
       font-size: 8.5pt;
       color: #64748b;
     }
   }
   * { box-sizing: border-box; }
   body {
-    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Segoe UI", Arial, sans-serif;
     font-size: 9.8pt;
     line-height: 1.58;
     color: #1e293b;
@@ -32,128 +32,86 @@
     print-color-adjust: exact;
   }
   .eyebrow { font-size: 9pt; font-weight: 700; color: #0f766e; margin-bottom: 4px; }
-  h1.doc-title { font-size: 18.5pt; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; }
+  h1.doc-title { font-size: 18pt; font-weight: 800; color: #1e3a8a; margin: 0 0 8px 0; }
   .meta-line { font-size: 9pt; color: #475569; margin: 0 0 10px 0; }
-  .meta-line span { margin-right: 18px; }
+  .meta-line span { margin-right: 16px; }
   .header-rule { border: none; border-top: 2px solid #1e3a8a; margin: 8px 0 14px 0; }
-  .tip-box {
-    background: #f8fafc;
-    border-left: 3.5px solid #1e3a8a;
-    padding: 9px 13px;
-    margin: 0 0 14px 0;
-    font-size: 9.3pt;
-  }
-  h2.sec-title {
-    font-size: 12pt;
-    font-weight: 800;
-    color: #1e3a8a;
-    margin: 16px 0 8px 0;
-    page-break-after: avoid;
-  }
-  h3.sub-title {
-    font-size: 10.2pt;
-    font-weight: 700;
-    color: #0f172a;
-    margin: 12px 0 6px 0;
-    page-break-after: avoid;
-  }
-  .answer-page-break { page-break-before: always; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 6px 0 12px 0;
-    font-size: 9pt;
-  }
+  .tip-box { background: #f8fafc; border-left: 3.5px solid #1e3a8a; padding: 9px 13px; margin: 0 0 14px 0; font-size: 9.2pt; page-break-inside: avoid; }
+  h2.sec-title, h3.sub-title { page-break-after: avoid; break-after: avoid; }
+  h2.sec-title { font-size: 12pt; font-weight: 800; color: #1e3a8a; margin: 16px 0 8px 0; }
+  h3.sub-title { font-size: 10.2pt; font-weight: 700; color: #0f172a; margin: 12px 0 6px 0; }
+  .answer-page-break { page-break-before: always; break-before: page; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px 0; font-size: 9pt; }
   thead { display: table-header-group; }
-  tr { page-break-inside: avoid; }
-  th {
-    background: #f1f5f9;
-    color: #1e3a8a;
-    font-weight: 700;
-    text-align: left;
-    padding: 7px 8px;
-    border-top: 2px solid #1e3a8a;
-    border-bottom: 1.5px solid #1e3a8a;
-  }
-  td {
-    padding: 8px 8px;
-    border-bottom: 1px solid #e2e8f0;
-    vertical-align: middle;
-  }
-  .wrong-hint { color: #b91c1c; font-size: 8.6pt; }
-  .write-line {
-    border-bottom: 1px dashed #94a3b8;
-    height: 18px;
-    width: 100%;
-  }
-  .ans-high { color: #047857; font-weight: 700; font-family: "Segoe UI", Arial, sans-serif; }
-  .ans-safe { color: #c2410c; font-weight: 600; font-family: "Segoe UI", Arial, sans-serif; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  th { background: #f1f5f9; color: #1e3a8a; font-weight: 700; text-align: left; padding: 7px 8px; border-top: 2px solid #1e3a8a; border-bottom: 1.5px solid #1e3a8a; }
+  td { padding: 8px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+  .hint-cat { color: #b45309; font-size: 8.6pt; }
+  .wrong-ref { color: #b91c1c; font-size: 8.5pt; }
+  .write-line { border-bottom: 1px dashed #94a3b8; height: 32px; width: 100%; }
+  .review-check { font-size: 8pt; color: #64748b; white-space: nowrap; letter-spacing: 1px; }
+  .ans-high, .ans-safe { font-family: "Segoe UI", Arial, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  .ans-high { color: #047857; font-weight: 700; }
+  .ans-safe { color: #c2410c; font-weight: 600; }
 </style>
 </head>
 <body>
   <div class="eyebrow">{{EXAM_LEVEL_CN}}（{{EXAM_CODE}}）翻译备考专用 · 可直接打印或平板手写默写</div>
-  <h1 class="doc-title">错词清零与高频核心词块默写本（附标准答案）</h1>
+  <h1 class="doc-title">{{EXAM_SHORT}}错词清零与核心词块默写本（附标准答案）</h1>
   <div class="meta-line">
-    <span><strong>覆盖真题：</strong>{{COVERAGE_DETAIL}}</span>
-    <span><strong>使用说明：</strong>前半部分为纯默写区，后半部分为独立核对答案页</span>
+    <span><strong>覆盖练习：</strong>{{COVERAGE_DETAIL}}</span>
+    <span><strong>使用说明：</strong>前半部分为纯默写区，后半部分为独立分页答案核对页</span>
   </div>
   <hr class="header-rule">
   <div class="tip-box">
-    <strong>默写建议：</strong>先完成第一部分“个人错词与留白词”确保拼写 100% 过关，再完成第二部分“高频词块”（高阶词冲刺 14 分，保底词确保考场不留白）。全部写完后再翻到最后核对答案。
+    <strong>默写建议：</strong>先完成第一部分“错词与留白词”默写（为避免强化错误拼写，默写页仅提示易错类别，具体曾误写形式见答案页），再完成第二部分“核心词块”双轨默写。完成后按 D1/D2/D4/D7 间隔复测打卡。
   </div>
 
-  <h2 class="sec-title">第一部分：个人高频错词与考场留白词清零默写</h2>
+  <h2 class="sec-title">第一部分：个人错词与考场留白词清零默写</h2>
   <table>
     <thead>
       <tr>
-        <th style="width:8%;">序号</th>
-        <th style="width:22%;">中文意思</th>
-        <th style="width:30%;">曾写错词 / 留白警示</th>
-        <th style="width:40%;">英文默写区（请手写拼写）</th>
+        <th style="width:7%;">序号</th>
+        <th style="width:20%;">中文意思</th>
+        <th style="width:22%;">易错类型提示</th>
+        <th style="width:37%;">英文默写区（请手写拼写）</th>
+        <th style="width:14%;">复习打卡</th>
       </tr>
     </thead>
-    <tbody>
-      {{PART1_BLANK_ROWS_HTML}}
-    </tbody>
+    <tbody>{{PART1_BLANK_ROWS_HTML}}</tbody>
   </table>
 
-  <h2 class="sec-title">第二部分：{{EXAM_SHORT}}高频可复用词块默写</h2>
+  <h2 class="sec-title">第二部分：{{EXAM_SHORT}}核心可复用词块默写</h2>
   {{PART2_BLANK_SECTIONS_HTML}}
 
   <div class="answer-page-break">
-    <h2 class="sec-title" style="margin-top:0;">第三部分：标准答案与自查核对页（Answer Key）</h2>
-    <p style="font-size:9.2pt;margin:0 0 8px 0;">默写完成后再翻至此页核对。红笔圈出未写对的词汇，次日重点复写一遍巩固。</p>
+    <h2 class="sec-title" style="margin-top:0;">第三部分：标准答案与错因对照页（Answer Key）</h2>
+    <p style="font-size:9.2pt;margin:0 0 8px 0;">默写完成后再翻至此页核对。红笔圈出未写对的词汇，次日按 D1/D2/D4/D7 复写巩固。</p>
 
     <h3 class="sub-title">3.1 第一部分参考答案（错词与留白词）</h3>
     <table>
       <thead>
         <tr>
-          <th style="width:7%;">序号</th>
-          <th style="width:15%;">中文</th>
-          <th style="width:28%;">标准答案</th>
-          <th style="width:7%;">序号</th>
-          <th style="width:15%;">中文</th>
-          <th style="width:28%;">标准答案</th>
+          <th style="width:8%;">序号</th>
+          <th style="width:22%;">中文</th>
+          <th style="width:36%;">标准答案</th>
+          <th style="width:34%;">曾误写 / 错因复盘</th>
         </tr>
       </thead>
-      <tbody>
-        {{PART1_ANSWER_ROWS_HTML}}
-      </tbody>
+      <tbody>{{PART1_ANSWER_ROWS_HTML}}</tbody>
     </table>
 
-    <h3 class="sub-title">3.2 第二部分参考答案（高频词块对照）</h3>
+    <h3 class="sub-title">3.2 第二部分参考答案（核心词块对照）</h3>
     <table>
       <thead>
         <tr>
           <th style="width:8%;">序号</th>
-          <th style="width:24%;">中文高频表达</th>
+          <th style="width:24%;">中文核心表达</th>
           <th style="width:36%;">14–15分 高阶表达答案</th>
           <th style="width:32%;">10–12分 保底替代答案</th>
         </tr>
       </thead>
-      <tbody>
-        {{PART2_ANSWER_ROWS_HTML}}
-      </tbody>
+      <tbody>{{PART2_ANSWER_ROWS_HTML}}</tbody>
     </table>
   </div>
 </body>
